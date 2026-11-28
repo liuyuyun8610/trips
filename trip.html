@@ -764,6 +764,14 @@
   .it-stay-cont::before{content:"住宿";font-family:"Noto Serif TC",serif;font-size:11px;letter-spacing:.2em;color:var(--it-capsule);flex-shrink:0;padding-top:1px;}
   .it-stay-cont a{color:var(--it-accent);text-decoration:none;}
   .it-edit{display:flex;gap:6px;margin-top:8px;}
+  .it-more{margin-top:10px;background:none;border:none;padding:0;font:inherit;font-size:12.5px;color:var(--it-accent);cursor:pointer;display:inline-flex;align-items:center;gap:8px;letter-spacing:.04em;}
+  .it-more .chev{width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s;}
+  .it-spot.open .it-more .chev{transform:rotate(-135deg);}
+  .it-spot.is-fold .it-fold{display:none;}
+  .it-spot.is-fold.open .it-fold{display:block;}
+  .it-daymap{margin:16px 0 0;}
+  .it-daymap img{width:100%;height:auto;display:block;border:1px solid var(--it-line-soft);}
+  .it-daymap figcaption{font-size:12px;color:var(--it-soft);margin-top:6px;letter-spacing:.04em;}
   .it-wrap .add-block-btn,.it-wrap .add-section-btn{margin-top:18px;}
   @media (max-width:520px){
     .it-wrap{padding:4px 16px;}
@@ -1284,6 +1292,10 @@ function renderSection(section) {
 }
 
 function renderBlock(block, section) {
+  if ((block.title || '').startsWith('🗺️') && block.map_url) {
+    return `<figure class="it-daymap" id="block-${block.id}"><a href="${escapeHtml(block.map_url)}" target="_blank" rel="noopener"><img src="${escapeHtml(block.map_url)}" alt="${escapeHtml(stripEmoji(block.title))}" loading="lazy"></a>
+      <figcaption>${escapeHtml(stripEmoji(block.title))}</figcaption>${blockEditBtns(block, section.id)}</figure>`;
+  }
   if (isContinueStay(block)) {
     return `<div class="it-stay-cont" id="block-${block.id}"><span>${escapeHtml(stripEmoji(block.title).replace(/^續住\s*[·・]\s*/, '續住 '))}
       ${block.map_url ? ` · <a href="${escapeHtml(block.map_url)}" target="_blank" rel="noopener">地圖 ↗</a>` : ''}</span>${blockEditBtns(block, section.id)}</div>`;
@@ -1293,16 +1305,20 @@ function renderBlock(block, section) {
     return `<div class="it-in-day">${stay ? '<div class="it-stay-lbl">今晚住宿</div>' : ''}${renderBookCard(block, section)}</div>`;
   }
   const pills = (block.tags || []).map(t => `<span class="it-pill">${escapeHtml(t)}</span>`).join('');
+  const body = block.body || '';
+  const long = body.split('\n').length > 3 || body.length > 140 || (block.tip || '').length > 120;
+  const detail = `
+      ${body ? `<div class="it-note">${formatRichText(body)}</div>` : ''}
+      ${block.map_url ? `<a class="it-map" href="${escapeHtml(block.map_url)}" target="_blank" rel="noopener">在 Google 地圖開啟 ↗</a>` : ''}
+      ${block.tip ? `<div class="it-tip">${formatRichText(block.tip.replace(/💡\s*/g, ''))}</div>` : ''}`;
   return `
-    <div class="it-spot" id="block-${block.id}">
+    <div class="it-spot${long ? ' is-fold' : ''}" id="block-${block.id}">
       <div class="it-spot-head">
         ${block.time ? `<span class="it-time">${escapeHtml(block.time)}</span>` : ''}
-        <span class="it-spot-name">${escapeHtml(stripEmoji(block.title) === block.title ? block.title : block.title)}</span>
+        <span class="it-spot-name">${escapeHtml(block.title)}</span>
       </div>
-      ${block.body ? `<div class="it-note">${formatRichText(block.body)}</div>` : ''}
-      ${block.map_url ? `<a class="it-map" href="${escapeHtml(block.map_url)}" target="_blank" rel="noopener">在 Google 地圖開啟 ↗</a>` : ''}
       ${pills ? `<div class="it-pills">${pills}</div>` : ''}
-      ${block.tip ? `<div class="it-tip">${formatRichText(block.tip.replace(/💡\s*/g, ''))}</div>` : ''}
+      ${long ? `<button type="button" class="it-more" data-it-more>看介紹<span class="chev"></span></button><div class="it-fold">${detail}</div>` : detail}
       ${blockEditBtns(block, section.id)}
     </div>
   `;
@@ -1344,6 +1360,7 @@ function renderPhotos(photos) {
 
 // ===== Event binding =====
 function bindEvents() {
+  document.querySelectorAll('[data-it-more]').forEach(btn => btn.addEventListener('click', () => { const sp = btn.closest('.it-spot'); sp.classList.toggle('open'); btn.firstChild.textContent = sp.classList.contains('open') ? '收起' : '看介紹'; }));
   document.querySelectorAll('[data-it-toggle]').forEach(btn => btn.addEventListener('click', () => btn.closest('.it-card').classList.toggle('open')));
   // Edit trip
   document.getElementById('editTripBtn')?.addEventListener('click', () => openTripModal());

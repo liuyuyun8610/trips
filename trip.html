@@ -718,6 +718,60 @@
     .section, .photos-section { padding: 64px 56px; }
     .photo-grid { grid-template-columns: repeat(4, 1fr); }
   }
+
+  /* ===== 義大利瑞士站風格（2026-11-28）：封面保留，行程改成每日卡＋可展開訂單卡 ===== */
+  .it-wrap{--it-sand:#F5F0E8;--it-paper:#FBF8F4;--it-ink:#3a322a;--it-soft:#6f6457;--it-accent:#8B6F4E;--it-capsule:#AB9E93;--it-line:#d9cfc1;--it-line-soft:#e6ddd0;
+    background:var(--it-sand);color:var(--it-ink);padding:8px 24px 8px;}
+  .it-inner{max-width:760px;margin:0 auto;}
+  .it-sec-head{display:flex;align-items:center;gap:14px;margin:44px 0 10px;}
+  .it-sec-head .k{font-size:11px;letter-spacing:.32em;color:var(--it-soft);text-transform:uppercase;white-space:nowrap;}
+  .it-sec-head::after{content:"";flex:1;height:1px;background:var(--it-line);}
+  .it-h2{font-family:"Noto Serif TC",serif;font-weight:500;font-size:28px;letter-spacing:.04em;margin:0 0 8px;color:var(--it-ink);}
+  .it-lead{font-size:14px;color:var(--it-soft);line-height:1.8;margin:0 0 18px;}
+  .it-card{border:1px solid var(--it-line);background:var(--it-paper);margin-bottom:12px;}
+  .it-card .fc-head{width:100%;background:none;border:none;font-family:inherit;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:16px 20px;text-align:left;color:var(--it-ink);}
+  .it-card .fc-tag{font-family:"Noto Serif TC",serif;font-size:16px;font-weight:500;letter-spacing:.12em;white-space:nowrap;}
+  .it-card .fc-sum{font-size:12.5px;color:var(--it-soft);letter-spacing:.02em;line-height:1.5;}
+  .it-card .chev{width:8px;height:8px;border-right:1.5px solid var(--it-capsule);border-bottom:1.5px solid var(--it-capsule);transform:rotate(45deg);transition:transform .3s;margin-right:3px;}
+  .it-card.open .chev{transform:rotate(-135deg);}
+  .it-card .fc-body{display:none;padding:0 20px 18px;}
+  .it-card.open .fc-body{display:block;}
+  .it-card .fc-inner{border-top:1px solid var(--it-line-soft);padding-top:12px;}
+  .it-card .fc-title{font-family:"Noto Serif TC",serif;font-size:16px;font-weight:500;letter-spacing:.02em;}
+  .it-note{font-size:13.5px;color:var(--it-soft);margin-top:8px;line-height:1.8;white-space:pre-line;}
+  .it-note strong{color:var(--it-ink);font-weight:500;}
+  .it-tip{margin-top:12px;font-size:13.5px;color:var(--it-ink);background:var(--it-sand);border:1px solid var(--it-line-soft);padding:10px 14px;line-height:1.75;white-space:pre-line;}
+  .it-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .it-pill{font-size:11px;letter-spacing:.08em;color:var(--it-soft);border:1px solid var(--it-line);border-radius:999px;padding:2px 10px;white-space:nowrap;}
+  .it-map{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--it-accent);text-decoration:none;border-bottom:1px solid rgba(139,111,78,.35);}
+  .it-day{border-top:1px solid var(--it-line);padding:34px 0;display:grid;grid-template-columns:74px 1fr;gap:8px 22px;position:relative;}
+  .it-day:first-child{border-top:none;}
+  .it-day-num .n{font-family:"Noto Serif TC",serif;font-size:40px;font-weight:300;line-height:1;display:block;}
+  .it-day-num .lbl{font-size:11px;letter-spacing:.3em;color:var(--it-soft);text-transform:uppercase;display:block;margin-top:4px;}
+  .it-day-num .date{font-size:12px;color:var(--it-accent);margin-top:8px;letter-spacing:.04em;display:block;}
+  .it-route{font-size:13px;color:var(--it-soft);letter-spacing:.06em;}
+  .it-day h3.it-title{font-family:"Noto Serif TC",serif;font-weight:500;font-size:21px;margin:3px 0 0;letter-spacing:.03em;line-height:1.45;}
+  .it-sub{font-size:13px;color:var(--it-soft);margin-top:4px;}
+  .it-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .it-spot{margin-top:20px;position:relative;}
+  .it-spot-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .it-time{font-size:12px;color:var(--it-accent);letter-spacing:.06em;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .it-spot-name{font-family:"Noto Serif TC",serif;font-size:16px;font-weight:500;letter-spacing:.02em;}
+  .it-in-day{margin-top:18px;}
+  .it-in-day .it-card{margin-bottom:0;}
+  .it-stay-lbl{font-family:"Noto Serif TC",serif;font-size:11px;letter-spacing:.2em;color:var(--it-capsule);margin-bottom:8px;}
+  .it-stay-cont{margin-top:20px;font-size:13px;color:var(--it-soft);display:flex;gap:9px;align-items:flex-start;border-left:2px solid var(--it-line);padding-left:12px;line-height:1.6;}
+  .it-stay-cont::before{content:"住宿";font-family:"Noto Serif TC",serif;font-size:11px;letter-spacing:.2em;color:var(--it-capsule);flex-shrink:0;padding-top:1px;}
+  .it-stay-cont a{color:var(--it-accent);text-decoration:none;}
+  .it-edit{display:flex;gap:6px;margin-top:8px;}
+  .it-wrap .add-block-btn,.it-wrap .add-section-btn{margin-top:18px;}
+  @media (max-width:520px){
+    .it-wrap{padding:4px 16px;}
+    .it-day{grid-template-columns:54px 1fr;gap:6px 16px;}
+    .it-day-num .n{font-size:32px;}
+    .it-card .fc-head{padding:14px 16px;gap:10px;}
+    .it-card .fc-body{padding:0 16px 16px;}
+  }
 </style>
 </head>
 <body>
@@ -943,10 +997,13 @@ async function render() {
 
     const html = `
       ${renderHero(currentTrip, completed)}
-      ${highlightsHtml}
       ${completed ? memoriesHtml : ''}
-      ${currentSections.map(s => renderSection(s)).join('')}
-      ${editMode ? `<div style="padding:0 24px;"><button class="add-section-btn" id="addSectionBtn">+ 新增段落（如：Day 4、附錄）</button></div>` : ''}
+      <div class="it-wrap"><div class="it-inner">
+        ${highlightsHtml}
+        ${currentSections.length ? `<div class="it-sec-head"><span class="k">Itinerary</span></div><h2 class="it-h2">每日行程</h2>` : ''}
+        <div class="it-days">${currentSections.map((s, i) => renderSection(s, i)).join('')}</div>
+        ${editMode ? `<button class="add-section-btn" id="addSectionBtn">+ 新增段落（如：Day 4、附錄）</button>` : ''}
+      </div></div>
       ${!completed ? memoriesHtml : ''}
       ${renderPhotos(currentPhotos)}
       <footer>
@@ -1000,53 +1057,72 @@ function renderHero(trip, completed) {
   `;
 }
 
-// ===== Highlights: 集中顯示已訂的重要項目 (機票 / 接送 / 飯店…)
-//   挑選規則：title 開頭是 ✈️ / 🚕 / 🏨，或 tags 含「已出票」「已訂」「已訂車」
-//   點卡片 → 跳到對應的 block (anchor scroll)
-function renderHighlights(sections, blocksMap) {
-  const HIGHLIGHT_TAGS = ['已出票', '已訂', '已訂車', '已付款'];
-  const HIGHLIGHT_EMOJIS = ['✈️', '🚕', '🏨', '🎫', '🎟️'];
-  const items = [];
-  sections.forEach(s => {
-    const blocks = blocksMap[s.id] || [];
-    blocks.forEach(b => {
-      const titleStartsWithEmoji = HIGHLIGHT_EMOJIS.some(e => (b.title || '').startsWith(e));
-      const hasTag = (b.tags || []).some(t => HIGHLIGHT_TAGS.includes(t));
-      if (!titleStartsWithEmoji && !hasTag) return;
-      // 從 title 抽出第一個 emoji（如有）
-      const emojiMatch = (b.title || '').match(/^(\p{Extended_Pictographic}️?)/u);
-      const emoji = emojiMatch ? emojiMatch[1] : '';
-      const cleanTitle = (b.title || '').replace(/^(\p{Extended_Pictographic}️?)\s*/u, '');
-      // 從 body 抽出前 3 行（去掉 markdown 標號）
-      const lines = (b.body || '').split('\n').slice(0, 3)
-        .map(l => l.replace(/\*\*/g, '').trim())
-        .filter(Boolean);
-      items.push({
-        id: b.id,
-        sectionTitle: s.title,
-        sectionNumber: s.number,
-        emoji,
-        title: cleanTitle,
-        meta: lines.join('\n'),
-      });
-    });
-  });
-  if (items.length === 0) return '';
+// ===== 交通與住宿：義大利站風格，可展開的訂單卡（續住不列）=====
+const BOOK_EMOJIS = ['✈️', '🚕', '🏨', '🍽️', '🎫', '🎟️'];
+function stripEmoji(t) { return (t || '').replace(/^(\p{Extended_Pictographic}️?)\s*/u, ''); }
+function isContinueStay(b) { return (b.title || '').startsWith('🏨') && /續住/.test(b.title || ''); }
+function isBooking(b) {
+  const tags = b.tags || [];
+  return BOOK_EMOJIS.some(e => (b.title || '').startsWith(e)) || tags.some(t => ['已出票', '已訂', '已訂車'].includes(t));
+}
+function bookingTag(b) {
+  const t = b.title || '';
+  if (t.startsWith('✈️')) return /回程/.test(t) ? '回程' : /去程/.test(t) ? '去程' : '航班';
+  if (t.startsWith('🚕')) return /送機/.test(t) ? '送機' : /接機/.test(t) ? '接機' : '接送';
+  if (t.startsWith('🏨')) return '入住';
+  if (t.startsWith('🍽️')) return '晚餐';
+  return '訂單';
+}
+function sectionDate(section) {
+  const idx = currentSections.indexOf(section);
+  const m = (section.number || '').match(/day\s*0?(\d+)/i);
+  const n = m ? +m[1] : idx + 1;
+  if (!currentTrip || !currentTrip.start_date) return { n, date: '' };
+  const d = new Date(currentTrip.start_date + 'T00:00:00');
+  d.setDate(d.getDate() + n - 1);
+  const wk = '日一二三四五六'[d.getDay()];
+  return { n, date: `${d.getMonth() + 1}/${d.getDate()}`, wk: `週${wk}` };
+}
+function cleanBookTitle(b) {
+  return stripEmoji(b.title).replace(/^(去程航班|回程航班|機場接送|入住|晚餐)\s*[·・]\s*/, '');
+}
+function renderBookCard(b, section, opts = {}) {
+  const sd = sectionDate(section); const date = sd.wk ? `${sd.date} ${sd.wk}` : sd.date;
+  const tag = opts.tag || bookingTag(b);
+  const sum = [date, b.time && b.time !== '今晚住宿' ? b.time : '', cleanBookTitle(b)].filter(Boolean).join(' · ');
   return `
-    <section class="highlights">
-      <h2>重要訂單 · Bookings</h2>
-      <div class="highlights-grid">
-        ${items.map(it => `
-          <a class="highlight-card" href="#block-${it.id}">
-            ${it.emoji ? `<div class="highlight-emoji">${it.emoji}</div>` : ''}
-            <div class="highlight-day">${escapeHtml(it.sectionNumber || it.sectionTitle)}</div>
-            <div class="highlight-title">${escapeHtml(it.title)}</div>
-            <div class="highlight-meta">${escapeHtml(it.meta)}</div>
-          </a>
-        `).join('')}
-      </div>
-    </section>
-  `;
+    <div class="it-card" id="${opts.noId ? '' : 'block-' + b.id}">
+      <button class="fc-head" type="button" data-it-toggle>
+        <span class="fc-tag">${escapeHtml(tag)}</span>
+        <span class="fc-sum">${escapeHtml(sum)}</span>
+        <span class="chev"></span>
+      </button>
+      <div class="fc-body"><div class="fc-inner">
+        <div class="fc-title">${escapeHtml(stripEmoji(b.title))}</div>
+        ${b.body ? `<div class="it-note">${formatRichText(b.body)}</div>` : ''}
+        ${b.map_url ? `<a class="it-map" href="${escapeHtml(b.map_url)}" target="_blank" rel="noopener">在 Google 地圖開啟 ↗</a>` : ''}
+        ${b.tip ? `<div class="it-tip">${formatRichText(b.tip.replace(/💡\s*/g, ''))}</div>` : ''}
+        ${!opts.noEdit ? blockEditBtns(b, section.id) : ''}
+      </div></div>
+    </div>`;
+}
+function blockEditBtns(b, sectionId) {
+  return editMode ? `<div class="it-edit">
+      <button class="btn-icon" data-edit-block="${b.id}" data-section="${sectionId}" title="編輯">✎</button>
+      <button class="btn-icon btn-danger" data-delete-block="${b.id}" title="刪除">✕</button>
+    </div>` : '';
+}
+function renderHighlights(sections, blocksMap) {
+  const cards = [];
+  sections.forEach(s => (blocksMap[s.id] || []).forEach(b => {
+    if (isBooking(b) && !isContinueStay(b)) cards.push(renderBookCard(b, s, { noId: true, noEdit: true }));
+  }));
+  if (!cards.length) return '';
+  return `
+    <div class="it-sec-head"><span class="k">Flights &amp; Stay</span></div>
+    <h2 class="it-h2">交通與住宿</h2>
+    <p class="it-lead">點卡片展開細節；住宿也放在每天行程的最下方，不用拉回來看。</p>
+    ${cards.join('')}`;
 }
 
 // ===== Memories: drag-drop upload + photo carousel =====
@@ -1181,60 +1257,54 @@ async function handleUpload(files) {
 
 function renderSection(section) {
   const blocks = currentBlocksMap[section.id] || [];
+  const { n, date } = sectionDate(section);
+  const route = (section.number || '').replace(/^\s*day\s*0?\d+\s*[·・]?\s*/i, '').replace(/^\d{1,2}[./]\d{1,2}\s*[A-Za-z]*\s*$/, '').trim();
   const meta = section.meta && section.meta.length
-    ? `<div style="margin-top:16px;font-size:12px;color:var(--ink-muted);display:flex;gap:14px;flex-wrap:wrap;">${section.meta.map(m => `<span>◦ ${escapeHtml(m)}</span>`).join('')}</div>`
-    : '';
-
-  const blockHtml = blocks.map(b => renderBlock(b, section.id)).join('');
-
+    ? `<div class="it-meta">${section.meta.map(m => `<span class="it-pill">${escapeHtml(m)}</span>`).join('')}</div>` : '';
+  const isDay = /day\s*\d+/i.test(section.number || '');
   return `
-    <section class="section">
-      <div class="section-head">
-        ${section.number ? `<p class="section-num">${escapeHtml(section.number)}</p>` : ''}
-        <h2 class="section-title">${escapeHtml(section.title)}</h2>
-        ${section.subtitle ? `<p class="section-sub">${escapeHtml(section.subtitle)}</p>` : ''}
+    <article class="it-day">
+      <div class="it-day-num">
+        ${isDay ? `<span class="n">${n}</span><span class="lbl">Day</span><span class="date">${date}<br>${sectionDate(section).wk || ""}</span>` : `<span class="lbl">${escapeHtml(section.number || '')}</span>`}
+      </div>
+      <div class="it-day-body">
+        ${route ? `<div class="it-route">${escapeHtml(route)}</div>` : ''}
+        <h3 class="it-title">${escapeHtml(section.title)}</h3>
+        ${section.subtitle ? `<div class="it-sub">${escapeHtml(section.subtitle)}</div>` : ''}
         ${meta}
-        ${editMode ? `
-          <div class="section-actions">
+        ${editMode ? `<div class="it-edit">
             <button class="btn-icon" data-edit-section="${section.id}" title="編輯段落">✎</button>
             <button class="btn-icon btn-danger" data-delete-section="${section.id}" title="刪除段落">✕</button>
-          </div>
-        ` : ''}
+          </div>` : ''}
+        ${blocks.map(b => renderBlock(b, section)).join('')}
+        ${editMode ? `<button class="add-block-btn" data-add-block="${section.id}">+ 新增行程項目</button>` : ''}
       </div>
-      <ul class="timeline">
-        ${blockHtml}
-      </ul>
-      ${editMode ? `<button class="add-block-btn" data-add-block="${section.id}">+ 新增行程項目</button>` : ''}
-    </section>
+    </article>
   `;
 }
 
-function renderBlock(block, sectionId) {
-  const tags = block.tags && block.tags.length
-    ? `<div class="block-tags">${block.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>`
-    : '';
-
-  const tip = block.tip
-    ? `<div class="block-tip"><strong>Tip</strong>${formatRichText(block.tip)}</div>`
-    : '';
-
+function renderBlock(block, section) {
+  if (isContinueStay(block)) {
+    return `<div class="it-stay-cont" id="block-${block.id}"><span>${escapeHtml(stripEmoji(block.title).replace(/^續住\s*[·・]\s*/, '續住 '))}
+      ${block.map_url ? ` · <a href="${escapeHtml(block.map_url)}" target="_blank" rel="noopener">地圖 ↗</a>` : ''}</span>${blockEditBtns(block, section.id)}</div>`;
+  }
+  if (isBooking(block)) {
+    const stay = (block.title || '').startsWith('🏨');
+    return `<div class="it-in-day">${stay ? '<div class="it-stay-lbl">今晚住宿</div>' : ''}${renderBookCard(block, section)}</div>`;
+  }
+  const pills = (block.tags || []).map(t => `<span class="it-pill">${escapeHtml(t)}</span>`).join('');
   return `
-    <li class="block" id="block-${block.id}">
-      <div class="block-time">${escapeHtml(block.time || '')}</div>
-      <div class="block-card">
-        ${editMode ? `
-          <div class="block-actions">
-            <button class="btn-icon" data-edit-block="${block.id}" data-section="${sectionId}" title="編輯">✎</button>
-            <button class="btn-icon btn-danger" data-delete-block="${block.id}" title="刪除">✕</button>
-          </div>
-        ` : ''}
-        <h3>${escapeHtml(block.title)}</h3>
-        ${block.body ? `<p>${formatRichText(block.body)}</p>` : ''}
-        ${block.map_url ? `<a class="block-map-btn" href="${escapeHtml(block.map_url)}" target="_blank" rel="noopener">📍 在 Google 地圖開啟</a>` : ''}
-        ${tags}
-        ${tip}
+    <div class="it-spot" id="block-${block.id}">
+      <div class="it-spot-head">
+        ${block.time ? `<span class="it-time">${escapeHtml(block.time)}</span>` : ''}
+        <span class="it-spot-name">${escapeHtml(stripEmoji(block.title) === block.title ? block.title : block.title)}</span>
       </div>
-    </li>
+      ${block.body ? `<div class="it-note">${formatRichText(block.body)}</div>` : ''}
+      ${block.map_url ? `<a class="it-map" href="${escapeHtml(block.map_url)}" target="_blank" rel="noopener">在 Google 地圖開啟 ↗</a>` : ''}
+      ${pills ? `<div class="it-pills">${pills}</div>` : ''}
+      ${block.tip ? `<div class="it-tip">${formatRichText(block.tip.replace(/💡\s*/g, ''))}</div>` : ''}
+      ${blockEditBtns(block, section.id)}
+    </div>
   `;
 }
 
@@ -1274,6 +1344,7 @@ function renderPhotos(photos) {
 
 // ===== Event binding =====
 function bindEvents() {
+  document.querySelectorAll('[data-it-toggle]').forEach(btn => btn.addEventListener('click', () => btn.closest('.it-card').classList.toggle('open')));
   // Edit trip
   document.getElementById('editTripBtn')?.addEventListener('click', () => openTripModal());
 
